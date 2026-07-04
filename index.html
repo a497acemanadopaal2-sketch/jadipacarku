@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Untuk Kamu ❤️</title>
+
+<style>
+body{
+    margin:0;
+    font-family:Arial, sans-serif;
+    background:linear-gradient(135deg,#ffdde1,#ee9ca7);
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    height:100vh;
+    overflow:hidden;
+}
+.box{
+    text-align:center;
+}
+button{
+    padding:12px 25px;
+    font-size:18px;
+    margin:10px;
+    border:none;
+    border-radius:30px;
+    cursor:pointer;
+}
+#yes{
+    background:#ff4d6d;
+    color:white;
+}
+#no{
+    background:white;
+}
+</style>
+</head>
+
+<body>
+
+<div class="box">
+<h1 id="text">Hai 😊</h1>
+
+<div id="buttons" style="display:none;">
+<button id="yes">Iya ❤️</button>
+<button id="no">Tidak</button>
+</div>
+
+</div>
+
+<script>
+
+const pertanyaan=[
+"Hai 😊",
+"Aku mau tanya sesuatu...",
+"Kamu jangan kaget ya 😁",
+"Sudah siap?",
+"Apakah kamu mau jadi pacarku? ❤️"
+];
+
+let i=0;
+
+const text=document.getElementById("text");
+const buttons=document.getElementById("buttons");
+
+function next(){
+
+if(i<pertanyaan.length-1){
+i++;
+text.innerHTML=pertanyaan[i];
+
+if(i==pertanyaan.length-1){
+buttons.style.display="block";
+}
+
+}else{
+
+}
+
+}
+
+document.body.onclick=function(){
+
+if(i<pertanyaan.length-1){
+next();
+}
+
+}
+
+document.getElementById("yes").onclick=function(e){
+e.stopPropagation();
+
+document.body.innerHTML=`
+<div style="
+display:flex;
+justify-content:center;
+align-items:center;
+height:100vh;
+font-family:Arial;
+background:#ffdde1;
+text-align:center;
+flex-direction:column;">
+<h1>YEEAYYY ❤️🥰</h1>
+<h2>Makasih yaa, sekarang kamu resmi jadi pacarku 😘</h2>
+</div>
+`;
+}
+
+const no=document.getElementById("no");
+
+no.addEventListener("mouseover",()=>{
+
+const x=Math.random()*(window.innerWidth-120);
+const y=Math.random()*(window.innerHeight-60);
+
+no.style.position="absolute";
+no.style.left=x+"px";
+no.style.top=y+"px";
+
+});
+
+</script>
+
+</body>
+</html>
